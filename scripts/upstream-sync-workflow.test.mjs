@@ -26,7 +26,7 @@ describe('upstream-sync workflow', () => {
   });
 
   it('runs on the org ARC runners, with permissions declared on the job', () => {
-    for (const j of Object.values(wf.jobs)) assert.equal(j['runs-on'], 'arc-k8s');
+    for (const j of Object.values(wf.jobs)) assert.equal(j['runs-on'], 'arc-k8s-light');
     assert.deepEqual(job.permissions, { contents: 'write', issues: 'write', 'pull-requests': 'write' });
     assert.equal(wf.permissions, undefined); // no broader workflow-level grant
   });
